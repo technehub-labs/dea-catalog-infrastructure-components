@@ -24,6 +24,12 @@ metamodel:
   entity_id: dea:entity-infrastructure-component
   layer: L5
   version: v0.8.0
+  # At the pinned model (v0.8.0) the entity's catalog_repo is shared with
+  # the ISC catalogue, so the consumer pointer must declare the shared
+  # discriminator (validate-against-model consumer check). The dedicated
+  # home lands with CR-MET-023 (metamodel main) and the next root-model
+  # fan-out regenerates this pointer.
+  discriminator: component_type
   viewer_url: https://technehub-labs.github.io/metamodel/?entity=IFC
 links:
   metamodel_repo: https://github.com/technehub-labs/dea-metamodel
