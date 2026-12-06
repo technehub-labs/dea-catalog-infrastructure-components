@@ -1,0 +1,39 @@
+# Authorship-field registry.
+#
+# Cardinal rules (docs/governance/cardinal-rules.md):
+#   R1 (open contribution): ANY contributor -- human or AI agent/tool --
+#   may be recorded in an authorship-bearing field. No allowlist, no
+#   denylist of identities. Attribution is required (AUT-001).
+#   R2 (maintainer review): Emmanuel A. Otchere is the maintainer and
+#   reviewer of all contributions before publication (AUT-002).
+#
+# Adding a new field here is a CR-level change; do not edit casually.
+
+fields:
+  - path: "**Owner**"
+    file_glob: "change-requests/CR-*.md"
+    kind: "metadata"
+  - path: "**Author**"
+    file_glob: "change-requests/CR-*.md"
+    kind: "metadata"
+  - path: "**Owner**"
+    file_glob: "docs/*.md"
+    kind: "metadata"
+  - path: "given-names"
+    file_glob: "CITATION.cff"
+    kind: "cff-author"
+  - path: "family-names"
+    file_glob: "CITATION.cff"
+    kind: "cff-author"
+  - path: "**Owner**"
+    file_glob: "tools/catalog-repo-template/README.md"
+    kind: "metadata"
+    allow_placeholders: true
+
+review_fields:
+  - path: "**Reviewer**"
+    file_glob: "change-requests/CR-*.md"
+    kind: "metadata"
+
+maintainers:
+  - "Emmanuel A. Otchere"

@@ -1,0 +1,32 @@
+# Metamodel Pointer — Infrastructure Component
+#
+# Two consumers, two blocks (see FOUNDATIONS §5):
+#   - the top-level identity keys are consumed by the vendored
+#     regenerate_catalog.py to build CATALOG.yaml's catalog block;
+#   - the `metamodel:` allocation block is validated by
+#     dea-architecture-framework validate-against-model.yml
+#     against the pinned root-model ref (v0.8.0), and asserted
+#     locally by scripts/check_pointer.py.
+#
+# Allocation changes go through the root model, not this file.
+id: dea:catalog-application-components
+name: Infrastructure Component
+abbreviation: IFC
+version: 0.1.0
+status: active
+metamodel_version: 1.0.0
+owner: Emmanuel A. Otchere
+description: |
+  An IaC-managed resource that hosts solution components. Specialises dea:SolutionComponent with component_type='infrastructure'. Per CR-019 placement decision (DRIFT-4): InfrastructureComponent remains a direct specialisation of dea:SolutionComponent rather than a sub-kind of dea:InformationSystemComponent. Rationale: the IaC-managed resource class is broader than the information-system concern; a future L0 cloud-infrastructure resource may specialise InfrastructureComponent without itself being an information system. EGV-004 identity continuity: existing dea:entity-infrastructure-component references continue to resolve after regeneration. The infrastructure hosting role is captured via dea:hosts (existing relationship; see dea:hosts in the relationship vocabulary) and via the dea:depends-on relationship (an ApplicationComponent or InformationSystemComponent depends on an InfrastructureComponent to host it).
+metamodel:
+  building_block: L5-infrastructure
+  class_alias: IFC
+  entity_id: dea:entity-infrastructure-component
+  layer: L5
+  version: v0.8.0
+  viewer_url: https://technehub-labs.github.io/metamodel/?entity=IFC
+links:
+  metamodel_repo: https://github.com/technehub-labs/dea-metamodel
+  root_model: https://github.com/technehub-labs/dea-architecture-framework
+  viewer: https://technehub-labs.github.io/metamodel/?entity=IFC
+  github: https://github.com/technehub-labs/dea-catalog-application-components

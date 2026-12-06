@@ -1,0 +1,27 @@
+catalog:
+  abbreviation: IFC
+  counts:
+    candidates: 0
+    canonical: 0
+    entities: 0
+    open_change_requests: 1
+    research_files: 0
+    retired: 0
+  cross_cutting:
+    change_requests: change-requests/
+    classifications: classifications/
+    contributions_queue: contributions/
+    schemas: schemas/
+    validators: scripts/
+  description: 'An IaC-managed resource that hosts solution components. Specialises dea:SolutionComponent with component_type=''infrastructure''. Per CR-019 placement decision (DRIFT-4): InfrastructureComponent remains a direct specialisation of dea:SolutionComponent rather than a sub-kind of dea:InformationSystemComponent. Rationale: the IaC-managed resource class is broader than the information-system concern; a future L0 cloud-infrastructure resource may specialise InfrastructureComponent without itself being an information system. EGV-004 identity continuity: existing dea:entity-infrastructure-component references continue to resolve after regeneration. The infrastructure hosting role is captured via dea:hosts (existing relationship; see dea:hosts in the relationship vocabulary) and via the dea:depends-on relationship (an ApplicationComponent or InformationSystemComponent depends on an InfrastructureComponent to host it).
+
+    '
+  entities: []
+  id: dea:catalog-application-components
+  metamodel_version: 1.0.0
+  name: Infrastructure Component
+  owner: Emmanuel A. Otchere
+  repository: https://github.com/technehub-labs/dea-catalog-infrastructure-components.git
+  research_registers: []
+  status: active
+  version: 0.1.0
